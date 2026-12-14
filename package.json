@@ -1,0 +1,31 @@
+{
+  "name": "falconos-long-tail",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "coingecko": "node coingecko/cli.ts",
+    "coingecko:mcp": "node coingecko/mcp-stdio.ts",
+    "coingecko:mcp:http": "node coingecko/mcp-stdio.ts --http 8793",
+    "coingecko:demo": "node coingecko/demo/server.ts",
+    "coingecko:test": "node --test coingecko/test/*.test.ts",
+    "coingecko:demo:smoke": "COINGECKO_DEMO_MODE=fixture node coingecko/demo/playwright.smoke.mjs",
+    "coingecko:demo:record": "COINGECKO_DEMO_MODE=fixture node coingecko/demo/record-demo.mjs",
+    "coingecko:demo:build-privy": "node coingecko/demo/privy/build.mjs",
+    "coingecko:devnet-e2e": "node coingecko/devnet/e2e.ts"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.98.4",
+    "zod": "4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "playwright": "^1.49.1",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "research": {
+    "kind": "token_research_report",
+    "identity": { "id": "solana", "symbol": "sol", "name": "Solana" },
+    "market": { "priceUsd": 148.25, "marketCapUsd": 72000000000, "volumeH24Usd": 3200000000 },
+    "liquidity": { "totalReserveUsd": 125000000, "poolCount": 2 },
+    "attribution": "Data by Coingecko API",
+    "disclaimer": "Not financial advice. Market data can be incomplete, delayed, or wrong. FalconOS does not recommend buys, sells, or holding any asset."
+  },
+  "watchlist": {
+    "kind": "watchlist_monitor",
+    "alertCount": 1,
+    "alerts": [
+      {
+        "kind": "price_move",
+        "severity": "watch",
+        "message": "Observed price move of -6.00% exceeds 5% threshold"
+      }
+    ],
+    "attribution": "Data by Coingecko API",
+    "disclaimer": "Not financial advice. Market data can be incomplete, delayed, or wrong. FalconOS does not recommend buys, sells, or holding any asset."
+  },
+  "risk": {
+    "kind": "preswap_risk_check",
+    "verdict": "LOW_CONCERN",
+    "score": 8,
+    "flags": [
+      {
+        "code": "MODERATE_LIQUIDITY",
+        "severity": "watch",
+        "reason": "Total observed pool reserve is below $250,000"
+      }
+    ],
+    "attribution": "Data by Coingecko API",
+    "disclaimer": "Not financial advice. Market data can be incomplete, delayed, or wrong. FalconOS does not recommend buys, sells, or holding any asset."
+  }
+}

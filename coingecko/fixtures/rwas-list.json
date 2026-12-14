@@ -1,0 +1,4 @@
+[
+  { "id": "ibm", "symbol": "IBM", "name": "IBM", "asset_type": "stock" },
+  { "id": "amazon", "symbol": "AMZN", "name": "Amazon", "asset_type": "stock" }
+]

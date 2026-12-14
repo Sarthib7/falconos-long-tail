@@ -1,0 +1,22 @@
+{
+  "kind": "devnet_transfer_review",
+  "network": "devnet",
+  "fixture": true,
+  "maxUsdcCap": 5,
+  "fromAddress": "DemoSender111111111111111111111111111111111",
+  "toAddress": "DemoRecipient11111111111111111111111111111",
+  "feePayerAddress": "DemoSender111111111111111111111111111111111",
+  "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+  "amountUsdc": 0.1,
+  "amountBaseUnits": "100000",
+  "simulation": {
+    "err": null,
+    "logs": [
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success"
+    ],
+    "unitsConsumed": 12480
+  },
+  "signature": "4mXKqKzeFixtureRecordedDevnetUsdcTransferDemoSig111111111111r6Jw",
+  "explorerUrl": "https://explorer.solana.com/tx/4mXKqKzeFixtureRecordedDevnetUsdcTransferDemoSig111111111111r6Jw?cluster=devnet",
+  "note": "Fixture/recorded Devnet USDC transfer review for the demo panel. No key material. Not broadcast from this process."
+}

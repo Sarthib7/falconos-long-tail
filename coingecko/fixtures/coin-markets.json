@@ -1,0 +1,33 @@
+[
+  {
+    "id": "solana",
+    "symbol": "sol",
+    "name": "Solana",
+    "image": "https://example.test/sol.png",
+    "current_price": 148.25,
+    "market_cap": 72000000000,
+    "market_cap_rank": 5,
+    "fully_diluted_valuation": 89000000000,
+    "total_volume": 3200000000,
+    "high_24h": 152.1,
+    "low_24h": 146.0,
+    "price_change_24h": -3.2,
+    "price_change_percentage_24h": -2.15,
+    "market_cap_change_24h": -1500000000,
+    "market_cap_change_percentage_24h": -2.0,
+    "circulating_supply": 485000000,
+    "total_supply": 600000000,
+    "max_supply": null,
+    "ath": 260,
+    "ath_change_percentage": -43.0,
+    "ath_date": "2021-11-06T00:00:00.000Z",
+    "atl": 0.5,
+    "atl_change_percentage": 29500.0,
+    "atl_date": "2020-05-11T00:00:00.000Z",
+    "roi": null,
+    "last_updated": "2026-12-02T12:00:00.000Z",
+    "price_change_percentage_1h_in_currency": -0.2,
+    "price_change_percentage_24h_in_currency": -2.15,
+    "price_change_percentage_7d_in_currency": 4.5
+  }
+]

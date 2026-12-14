@@ -1,0 +1,21 @@
+# Allowlist for public Solana mint fixtures (not API keys).
+title = "coingecko-long-tail"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Offline fixture Solana mint addresses (public on-chain identifiers, not secrets)"
+paths = [
+  '''(^|/)resolve\.ts$''',
+]
+regexes = [
+  '''So11111111111111111111111111111111111111112''',
+  '''DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263''',
+  '''EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm''',
+  '''JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN''',
+  '''4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R''',
+  '''orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektPh''',
+  '''HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3''',
+  '''J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn''',
+]

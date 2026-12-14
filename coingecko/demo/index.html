@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FalconOS × Coingecko — Long Tail agent</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/style.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-mono/style.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-base: #000000;
+        --bg-surface: #181818;
+        --bg-elevated: #1f1f1f;
+        --border: #272727;
+        --border-strong: #313131;
+        --fg-base: #f5f5f5;
+        --fg-muted: #9b9b9b;
+        --fg-faint: #737373;
+        --accent: #e5e5e5;
+        --on-accent: #000000;
+        --success: #3dd68c;
+        --warning: #d9a452;
+        --error: #ed5672;
+        --info: #5b8def;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --font: "Geist", "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+        --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        font-family: var(--font);
+        color: var(--fg-base);
+        background: var(--bg-base);
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        width: min(960px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 48px 0 96px;
+      }
+      .brand {
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--fg-muted);
+        margin: 0 0 16px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(36px, 6vw, 48px);
+        line-height: 1;
+        font-weight: 600;
+        text-wrap: balance;
+        background: linear-gradient(90deg, #ffffff, #9b9b9b);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .lede {
+        margin: 16px 0 0;
+        max-width: 40rem;
+        color: var(--fg-muted);
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 400;
+        text-wrap: pretty;
+      }
+      .attr {
+        margin: 24px 0 40px;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        border: 1px solid var(--border);
+        background: var(--bg-surface);
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .attr a {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .ask {
+        border: 1px solid var(--border);
+        background: var(--bg-surface);
+        padding: 24px;
+        margin-bottom: 32px;
+      }
+      .ask h2,
+      .cards h2,
+      .panel h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        line-height: 28px;
+        font-weight: 600;
+      }
+      .ask p,
+      .cards > p,
+      .panel > p {
+        margin: 0 0 16px;
+        color: var(--fg-muted);
+        font-size: 14px;
+        line-height: 20px;
+      }
+      label {
+        display: block;
+        margin: 0 0 8px;
+        color: var(--fg-faint);
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+      }
+      textarea,
+      input {
+        width: 100%;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-base);
+        color: var(--fg-base);
+        font: inherit;
+        padding: 12px;
+        border-radius: 8px;
+        outline: none;
+        transition: border-color 300ms var(--ease), opacity 300ms var(--ease);
+      }
+      textarea { min-height: 96px; resize: vertical; }
+      textarea:focus,
+      input:focus { border-color: var(--accent); }
+      .row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+        align-items: center;
+      }
+      button {
+        appearance: none;
+        border: 1px solid transparent;
+        font-family: inherit;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 600;
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: opacity 300ms var(--ease), transform 500ms var(--ease);
+      }
+      button:active { transform: translateY(1px); }
+      .btn-primary {
+        background: var(--accent);
+        color: var(--on-accent);
+      }
+      .btn-secondary {
+        background: transparent;
+        color: var(--fg-base);
+        border-color: var(--border-strong);
+      }
+      .cards {
+        margin-bottom: 32px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      @media (max-width: 800px) {
+        main { width: min(100% - 24px, 960px); padding-top: 32px; }
+        .grid { grid-template-columns: 1fr; }
+      }
+      .card {
+        border: 1px solid var(--border);
+        background: var(--bg-surface);
+        padding: 16px;
+        text-align: left;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-height: 148px;
+        transition: border-color 300ms var(--ease), opacity 300ms var(--ease);
+      }
+      .card:hover,
+      .card.active { border-color: var(--border-strong); }
+      .card strong {
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 600;
+      }
+      .card span {
+        color: var(--fg-muted);
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .panel {
+        border: 1px solid var(--border);
+        background: var(--bg-surface);
+        padding: 24px;
+        margin-bottom: 16px;
+      }
+      .panel[hidden] { display: none !important; }
+      .fields { display: grid; gap: 12px; margin-bottom: 8px; }
+      .fields[hidden] { display: none !important; }
+      .answer {
+        margin-top: 16px;
+        white-space: pre-wrap;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 20px;
+        color: var(--fg-base);
+        background: var(--bg-base);
+        border: 1px solid var(--border);
+        padding: 16px;
+        max-height: 280px;
+        overflow: auto;
+      }
+      details.api {
+        margin-top: 16px;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        padding: 12px 16px;
+      }
+      details.api summary {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 20px;
+        list-style: none;
+      }
+      details.api summary::-webkit-details-marker { display: none; }
+      .api-list {
+        margin: 12px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 12px;
+      }
+      .api-list li {
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+        font-size: 13px;
+        line-height: 20px;
+      }
+      .api-list code {
+        font-family: var(--mono);
+        color: var(--info);
+        font-size: 12px;
+      }
+      .feeds {
+        color: var(--fg-muted);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .footer-note {
+        margin-top: 24px;
+        color: var(--fg-faint);
+        font-size: 12px;
+        line-height: 16px;
+      }
+      .status {
+        min-height: 20px;
+        color: var(--fg-muted);
+        font-size: 12px;
+        line-height: 16px;
+        font-family: var(--mono);
+      }
+      .status.ok { color: var(--success); }
+      .status.err { color: var(--error); }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="brand">FalconOS</p>
+      <h1>Coingecko long-tail agent</h1>
+      <p class="lede">
+        Ask a market question or run one of the three research flows. Every number is cited to a Coingecko endpoint. Observation only — Falcon never signs or executes a swap from this page.
+      </p>
+      <div class="attr" data-testid="attribution">
+        <strong id="headerAttribution" data-testid="header-attribution"
+          >Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">Coingecko API</a></strong
+        >
+        <span>· Not financial advice</span>
+        <span class="status" id="modeBadge" data-testid="mode-badge">mode: fixture</span>
+      </div>
+
+      <section class="ask" aria-labelledby="mcp-title">
+        <h2 id="mcp-title">MCP client</h2>
+        <p>
+          Product surface: <code>falcon_cg_*</code> + <code>falcon_cg_ask</code>. One command:
+          <code>npm run coingecko:mcp</code>. This panel calls the same tools over local
+          <code>POST /mcp</code> (JSON-RPC), the way Claude Desktop / Cursor would.
+        </p>
+        <pre class="answer" id="mcpConfig" data-testid="mcp-config" style="max-height:160px"></pre>
+        <div class="row">
+          <button type="button" class="btn-primary" id="mcpList" data-testid="mcp-list">tools/list</button>
+          <button type="button" class="btn-secondary" id="mcpAsk" data-testid="mcp-ask-call">
+            tools/call falcon_cg_ask (JUP vs BONK)
+          </button>
+        </div>
+        <p class="status" id="mcpStatus" data-testid="mcp-status"></p>
+        <div class="answer" id="mcpAnswer" data-testid="mcp-answer" hidden></div>
+      </section>
+
+      <section class="ask" aria-labelledby="ask-title">
+        <h2 id="ask-title">Ask</h2>
+        <p>Natural-language planner selects falcon_cg_* tools, runs them, and returns a cited answer. Live mode keeps any API key on the server only.</p>
+        <label for="question">Question</label>
+        <textarea
+          id="question"
+          data-testid="ask-input"
+          placeholder="Is JUP OK to swap 500 dollars into, and how does it compare to BONK?"
+        >Is JUP OK to swap 500 dollars into, and how does it compare to BONK?</textarea>
+        <div class="row">
+          <button type="button" class="btn-primary" id="askRun" data-testid="ask-run">Ask agent</button>
+          <button type="button" class="btn-secondary" id="askExampleRisk" data-testid="ask-example-risk">
+            Load compare example
+          </button>
+          <button type="button" class="btn-secondary" id="modeToggle" data-testid="mode-toggle">
+            Use live mode
+          </button>
+        </div>
+        <p class="status" id="askStatus" data-testid="ask-status"></p>
+        <p class="status" id="askPlanner" data-testid="ask-planner" hidden></p>
+        <p
+          class="status fixture-banner"
+          id="askFixtureBanner"
+          data-testid="ask-fixture-banner"
+          hidden
+        >
+          Demo fixture data, not live CoinGecko data. Numbers are illustrative.
+        </p>
+        <div class="answer" id="askAnswer" data-testid="ask-answer" hidden></div>
+        <details class="api" id="askApi" data-testid="ask-api" hidden>
+          <summary>Show the API calls</summary>
+          <ul class="api-list" id="askApiList"></ul>
+        </details>
+      </section>
+
+      <section class="cards" aria-labelledby="flows-title">
+        <h2 id="flows-title">Flows</h2>
+        <p>Direct cards for the three original research flows.</p>
+        <div class="grid" role="tablist">
+          <button type="button" class="card active" data-flow="research" data-testid="card-research">
+            <strong>Token research</strong>
+            <span>Price, market cap, volume, and Solana pool liquidity for one asset.</span>
+          </button>
+          <button type="button" class="card" data-flow="watch" data-testid="card-watch">
+            <strong>Watchlist monitor</strong>
+            <span>Threshold alerts for price moves and liquidity drops.</span>
+          </button>
+          <button type="button" class="card" data-flow="risk" data-testid="card-risk">
+            <strong>Pre-swap risk</strong>
+            <span>Observational liquidity, volatility, and pool-age check. Not trade clearance.</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="ask" aria-labelledby="devnet-title">
+        <h2 id="devnet-title">Devnet USDC transfer (fixture)</h2>
+        <p>
+          Risk-gated Devnet-only review: the gate observes the checked token, then moves
+          <strong>test USDC</strong> (not that token). Fixture/recorded data — no key material, never mainnet.
+        </p>
+        <div class="row">
+          <button type="button" class="btn-primary" id="devnetFixtureRun" data-testid="devnet-fixture-run">
+            Show fixture transfer review
+          </button>
+        </div>
+        <p class="status" id="devnetStatus" data-testid="devnet-status"></p>
+        <div class="answer" id="devnetAnswer" data-testid="devnet-answer" hidden></div>
+        <p class="footer-note" id="devnetExplorer" data-testid="devnet-explorer" hidden></p>
+      </section>
+
+      <section class="ask" aria-labelledby="wallet-title">
+        <h2 id="wallet-title">Devnet wallet (Privy)</h2>
+        <p>
+          Optional embedded Solana wallet on <strong>Devnet only</strong>. Uses public
+          <code>PRIVY_APP_ID</code> — never a Privy secret in the browser. Risk-gated USDC transfers require your approval in the Privy prompt.
+        </p>
+        <div id="privy-root" data-testid="privy-root" data-privy-app-id="" data-rpc-url="https://api.devnet.solana.com"></div>
+      </section>
+
+      <section class="panel" id="flowPanel">
+        <h2 id="flowTitle">Token research</h2>
+        <p id="flowLede">Compose a report from Coingecko markets and onchain Solana endpoints.</p>
+        <div class="fields" id="form-research">
+          <div>
+            <label for="coinId">CoinGecko coin id</label>
+            <input id="coinId" value="solana" data-testid="research-coin" />
+          </div>
+          <div>
+            <label for="contract">Solana mint (optional)</label>
+            <input id="contract" placeholder="base58 mint" data-testid="research-mint" />
+          </div>
+        </div>
+        <div class="fields" id="form-watch" hidden>
+          <div>
+            <label for="watchCoin">Coin id</label>
+            <input id="watchCoin" value="bonk" data-testid="watch-coin" />
+          </div>
+          <div>
+            <label for="priceMove">Price move threshold %</label>
+            <input id="priceMove" value="10" data-testid="watch-pct" />
+          </div>
+        </div>
+        <div class="fields" id="form-risk" hidden>
+          <div>
+            <label for="riskContract">Solana mint</label>
+            <input
+              id="riskContract"
+              value="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+              data-testid="risk-mint"
+            />
+          </div>
+          <div>
+            <label for="notional">Notional USD</label>
+            <input id="notional" value="500" data-testid="risk-notional" />
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn-primary" id="runFlow" data-testid="flow-run">Run flow</button>
+        </div>
+        <p class="status" id="flowStatus" data-testid="flow-status"></p>
+        <div class="answer" id="flowAnswer" data-testid="flow-answer" hidden></div>
+        <details class="api" id="flowApi" data-testid="flow-api" hidden>
+          <summary>Show the API calls</summary>
+          <ul class="api-list" id="flowApiList"></ul>
+        </details>
+      </section>
+
+      <p class="footer-note">
+        Fixture mode uses illustrative fixture data (not live CoinGecko responses). No API key is required for this demo.
+        <span>Live mode: Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">Coingecko API</a>.</span>
+        Not financial advice.
+      </p>
+    </main>
+    <script>
+      const ATTR = 'Data by Coingecko API';
+      const FIXTURE_ATTR = 'Fixture shapes modelled on the CoinGecko API. Not live data.';
+      // Browser never receives API keys. Live mode only flips a boolean; the server
+      // uses process.env.COINGECKO_API_KEY when available.
+      let liveMode = false;
+      let serverAllowsLive = false;
+      let serverAllowsLlm = false;
+      let flow = 'research';
+      const flowMeta = {
+        research: {
+          title: 'Token research',
+          lede: 'Compose a report from Coingecko markets and onchain Solana endpoints.',
+        },
+        watch: {
+          title: 'Watchlist monitor',
+          lede: 'Threshold alerts for price moves and liquidity drops. Alerts are observations, not signals.',
+        },
+        risk: {
+          title: 'Pre-swap risk',
+          lede: 'Observational liquidity, volatility, and pool-age check. Does not clear or approve a trade.',
+        },
+      };
+
+      const forms = {
+        research: document.getElementById('form-research'),
+        watch: document.getElementById('form-watch'),
+        risk: document.getElementById('form-risk'),
+      };
+
+      function setStatus(el, text, kind) {
+        el.textContent = text || '';
+        el.className = 'status' + (kind ? ' ' + kind : '');
+      }
+
+      function renderApiCalls(listEl, detailsEl, apiCalls) {
+        listEl.innerHTML = '';
+        const calls = Array.isArray(apiCalls) ? apiCalls : [];
+        if (!calls.length) {
+          detailsEl.hidden = true;
+          return;
+        }
+        for (const call of calls) {
+          const li = document.createElement('li');
+          const feeds = Array.isArray(call.feeds) ? call.feeds.join(', ') : '';
+          li.innerHTML =
+            '<div><strong>' + escapeHtml(call.tool || 'tool') + '</strong></div>' +
+            '<div><code>' + escapeHtml(call.endpoint || '') + '</code></div>' +
+            '<div class="feeds">feeds: ' + escapeHtml(feeds) + '</div>' +
+            '<div>' + escapeHtml(call.reason || '') + '</div>';
+          listEl.appendChild(li);
+        }
+        detailsEl.hidden = false;
+        detailsEl.open = true;
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;');
+      }
+
+      function isLiveUi() {
+        return Boolean(liveMode && serverAllowsLive);
+      }
+
+      function modeAttributionLabel() {
+        return isLiveUi() ? ATTR : FIXTURE_ATTR;
+      }
+
+      function ensureAttribution(json) {
+        const attribution = String(json.attribution || '');
+        const fixtureLike =
+          json.dataMode === 'fixture' ||
+          json.mode === 'fixture' ||
+          /not live data|fixture shapes/i.test(attribution);
+        if (fixtureLike) {
+          // Never rewrite a fixture attribution into the live CoinGecko line.
+          json.attribution = FIXTURE_ATTR;
+          return json;
+        }
+        if (!attribution.includes('Coingecko')) json.attribution = ATTR;
+        return json;
+      }
+
+      document.querySelectorAll('[data-flow]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          flow = btn.dataset.flow;
+          document.querySelectorAll('[data-flow]').forEach((b) => b.classList.toggle('active', b === btn));
+          Object.entries(forms).forEach(([key, el]) => { el.hidden = key !== flow; });
+          const meta = flowMeta[flow];
+          flowTitle.textContent = meta.title;
+          flowLede.textContent = meta.lede;
+        });
+      });
+
+      function refreshModeBadge() {
+        const live = isLiveUi();
+        const label = live ? 'live' : 'fixture';
+        const plannerHint = live
+          ? serverAllowsLlm
+            ? ' · planner: llm (when configured)'
+            : ' · planner: heuristic (FALCON_LLM_* unset)'
+          : ' · planner: fixture';
+        modeBadge.textContent = 'mode: ' + label + plannerHint;
+        modeToggle.textContent = live ? 'Use fixture mode' : 'Use live mode';
+        const header = document.getElementById('headerAttribution');
+        if (header) {
+          if (live) {
+            header.innerHTML =
+              'Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">Coingecko API</a>';
+          } else {
+            header.textContent = FIXTURE_ATTR;
+          }
+        }
+      }
+
+      function renderAskPlanner(json) {
+        const el = document.getElementById('askPlanner');
+        if (!el) return;
+        const plannerMode = json.plannerMode || json.plan?.mode || '';
+        const writerMode = json.writerMode || '';
+        const fallback = json.fallbackReason ? String(json.fallbackReason) : '';
+        if (!plannerMode && !writerMode && !fallback) {
+          el.hidden = true;
+          el.textContent = '';
+          return;
+        }
+        el.hidden = false;
+        el.className = 'status' + (fallback ? ' err' : ' ok');
+        el.textContent =
+          'plannerMode: ' +
+          (plannerMode || 'n/a') +
+          (writerMode ? ' · writerMode: ' + writerMode : '') +
+          (fallback ? ' · fallbackReason: ' + fallback : '');
+      }
+
+      document.getElementById('askExampleRisk').addEventListener('click', () => {
+        question.value = 'Is JUP OK to swap 500 dollars into, and how does it compare to BONK?';
+      });
+
+      async function mcpRpc(method, params) {
+        const res = await fetch('/mcp', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ jsonrpc: '2.0', id: Date.now(), method, params }),
+        });
+        return res.json();
+      }
+
+      document.getElementById('mcpList').addEventListener('click', async () => {
+        setStatus(mcpStatus, 'MCP tools/list…');
+        mcpAnswer.hidden = true;
+        try {
+          const json = await mcpRpc('tools/list', {});
+          mcpAnswer.hidden = false;
+          mcpAnswer.textContent = JSON.stringify(json, null, 2);
+          setStatus(mcpStatus, 'MCP tools/list · ' + modeAttributionLabel(), 'ok');
+        } catch (error) {
+          setStatus(mcpStatus, String(error), 'err');
+        }
+      });
+
+      document.getElementById('mcpAsk').addEventListener('click', async () => {
+        const useLive = isLiveUi();
+        setStatus(mcpStatus, 'MCP tools/call falcon_cg_ask…');
+        mcpAnswer.hidden = true;
+        try {
+          const args = {
+            question: 'Is JUP OK to swap 500 dollars into, and how does it compare to BONK?',
+            offline: !useLive,
+          };
+          if (!useLive) args.mode = 'fixture';
+          const json = await mcpRpc('tools/call', {
+            name: 'falcon_cg_ask',
+            arguments: args,
+          });
+          mcpAnswer.hidden = false;
+          mcpAnswer.textContent = JSON.stringify(json, null, 2);
+          setStatus(mcpStatus, 'MCP falcon_cg_ask · ' + modeAttributionLabel(), 'ok');
+        } catch (error) {
+          setStatus(mcpStatus, String(error), 'err');
+        }
+      });
+
+      document.getElementById('devnetFixtureRun').addEventListener('click', async () => {
+        setStatus(devnetStatus, 'Loading fixture Devnet transfer review…');
+        devnetAnswer.hidden = true;
+        devnetExplorer.hidden = true;
+        try {
+          const res = await fetch('/api/devnet/fixture-review');
+          const json = ensureAttribution(await res.json());
+          if (!res.ok) throw new Error(json.error?.message || res.statusText);
+          devnetAnswer.hidden = false;
+          const safe = { ...json };
+          delete safe.fromSecret;
+          delete safe.secretKey;
+          delete safe.privateKey;
+          devnetAnswer.textContent = JSON.stringify(safe, null, 2);
+          const url = String(json.explorerUrl || '');
+          if (url) {
+            devnetExplorer.hidden = false;
+            devnetExplorer.innerHTML =
+              'Explorer: <a href="' +
+              escapeHtml(url) +
+              '" target="_blank" rel="noopener noreferrer" data-testid="devnet-explorer-link">' +
+              escapeHtml(url) +
+              '</a>';
+          }
+          setStatus(devnetStatus, 'fixture · Devnet only · ' + FIXTURE_ATTR, 'ok');
+        } catch (error) {
+          setStatus(devnetStatus, String(error), 'err');
+        }
+      });
+
+      document.getElementById('modeToggle').addEventListener('click', () => {
+        if (!serverAllowsLive) {
+          setStatus(askStatus, 'Live mode unavailable: server has no COINGECKO_API_KEY', 'err');
+          liveMode = false;
+          refreshModeBadge();
+          return;
+        }
+        liveMode = !liveMode;
+        refreshModeBadge();
+      });
+
+      async function post(path, body) {
+        const res = await fetch(path, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const json = ensureAttribution(await res.json());
+        if (!res.ok) throw new Error(json.error?.message || json.error || res.statusText);
+        return json;
+      }
+
+      document.getElementById('askRun').addEventListener('click', async () => {
+        const useLive = liveMode && serverAllowsLive;
+        // Live: prefer LLM when FALCON_LLM_* is configured on the server; otherwise heuristic.
+        // Fixture offline always uses the deterministic fixture planner.
+        const askMode = useLive ? (serverAllowsLlm ? 'llm' : 'heuristic') : 'fixture';
+        setStatus(
+          askStatus,
+          useLive
+            ? serverAllowsLlm
+              ? 'Planning live observations with LLM…'
+              : 'Planning live observations with heuristic (FALCON_LLM_* unset)…'
+            : 'Planning fixture observations…',
+        );
+        askAnswer.hidden = true;
+        askApi.hidden = true;
+        document.getElementById('askPlanner').hidden = true;
+        try {
+          const json = await post('/api/ask', {
+            question: question.value,
+            offline: !useLive,
+            mode: askMode,
+          });
+          askAnswer.hidden = false;
+          askAnswer.textContent = json.answer || JSON.stringify(json, null, 2);
+          const askFixtureBanner = document.getElementById('askFixtureBanner');
+          if (askFixtureBanner) askFixtureBanner.hidden = Boolean(useLive);
+          renderApiCalls(askApiList, askApi, json.apiCalls);
+          renderAskPlanner(json);
+          setStatus(
+            askStatus,
+            useLive
+              ? 'live · ' + ATTR
+              : 'fixture · illustrative data (not live CoinGecko responses)',
+            'ok',
+          );
+        } catch (error) {
+          setStatus(askStatus, String(error), 'err');
+        }
+      });
+
+      document.getElementById('runFlow').addEventListener('click', async () => {
+        const useLive = liveMode && serverAllowsLive;
+        setStatus(flowStatus, useLive ? 'Loading live observation…' : 'Loading fixture observation…');
+        flowAnswer.hidden = true;
+        flowApi.hidden = true;
+        try {
+          const body =
+            flow === 'research'
+              ? (() => {
+                  const mint = (contract.value || '').trim();
+                  const id = (coinId.value || '').trim();
+                  // Pasted mint wins: do not keep the default "solana" coin id alongside another mint.
+                  const coinIdArg = mint && (!id || id === 'solana') ? undefined : id || undefined;
+                  return { offline: !useLive, coinId: coinIdArg, contractAddress: mint || undefined };
+                })()
+              : flow === 'watch'
+                ? { offline: !useLive, coinId: watchCoin.value, priceMovePctThreshold: Number(priceMove.value) }
+                : {
+                    offline: !useLive,
+                    contractAddress: riskContract.value,
+                    notionalUsd: Number(notional.value) || undefined,
+                  };
+          const json = await post('/api/' + flow, body);
+          flowAnswer.hidden = false;
+          flowAnswer.textContent = JSON.stringify(json, null, 2);
+          renderApiCalls(flowApiList, flowApi, json.apiCalls);
+          setStatus(flowStatus, (useLive ? 'live' : 'fixture') + ' · ' + modeAttributionLabel(), 'ok');
+        } catch (error) {
+          setStatus(flowStatus, String(error), 'err');
+        }
+      });
+
+      fetch('/api/mcp/config')
+        .then((r) => r.json())
+        .then((cfg) => {
+          mcpConfig.textContent = JSON.stringify(
+            {
+              oneCommand: cfg.stdioCommand,
+              claudeDesktop: cfg.claudeDesktop,
+              cursor: cfg.cursor,
+              docs: cfg.docs,
+            },
+            null,
+            2,
+          );
+        })
+        .catch(() => {
+          mcpConfig.textContent = 'See coingecko/MCP.md — npm run coingecko:mcp';
+        });
+
+      fetch('/api/meta')
+        .then((r) => r.json())
+        .then((meta) => {
+          serverAllowsLive = Boolean(meta.liveAvailable);
+          serverAllowsLlm = Boolean(meta.llmAvailable);
+          // Default to live when the server has a CoinGecko API key; otherwise fixture.
+          liveMode = Boolean(serverAllowsLive);
+          refreshModeBadge();
+          const privyRoot = document.getElementById('privy-root');
+          if (privyRoot && meta.privyEnabled && meta.privyAppId) {
+            privyRoot.dataset.privyAppId = meta.privyAppId;
+            const script = document.createElement('script');
+            script.type = 'module';
+            script.src = '/privy/privy-panel.js';
+            script.dataset.testid = 'privy-script';
+            document.body.appendChild(script);
+          } else if (privyRoot) {
+            privyRoot.innerHTML =
+              '<p class="status" data-testid="privy-disabled">Privy Devnet wallet panel is off. Set public PRIVY_APP_ID and run <code>npm run coingecko:demo:build-privy</code>. No Privy secret belongs in the browser. Privy UI is not fully testable on the agent VM.</p>';
+          }
+        })
+        .catch(() => {
+          serverAllowsLive = false;
+          refreshModeBadge();
+        });
+    </script>
+  </body>
+</html>

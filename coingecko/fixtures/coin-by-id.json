@@ -1,0 +1,13 @@
+{
+  "id": "solana",
+  "symbol": "sol",
+  "name": "Solana",
+  "asset_platform_id": null,
+  "market_cap_rank": 5,
+  "market_data": {
+    "current_price": { "usd": 148.25 },
+    "market_cap": { "usd": 72000000000 },
+    "total_volume": { "usd": 3200000000 },
+    "price_change_percentage_24h_in_currency": { "usd": -2.15 }
+  }
+}
