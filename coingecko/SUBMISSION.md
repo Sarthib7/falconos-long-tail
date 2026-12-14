@@ -1,7 +1,7 @@
-# Coingecko Long Tail — FalconOS submission
+# Coingecko Long Tail: FalconOS submission
 
 **Track:** AI agents  
-**Product:** Falcon MCP Coingecko tools — `falcon_cg_*` + `falcon_cg_ask` (standalone from this repo).
+**Product:** Falcon MCP Coingecko tools: `falcon_cg_*` + `falcon_cg_ask` (standalone from this repo).
 
 ## What it is
 
@@ -11,7 +11,7 @@ Ten `falcon_cg_*` MCP tools and `falcon_cg_ask` for Solana long-tail market obse
 
 ```sh
 npm install
-npm run coingecko:mcp          # stdio — Claude Desktop / Cursor
+npm run coingecko:mcp          # stdio, for Claude Desktop / Cursor
 # or: npm run coingecko:mcp:http   # http://127.0.0.1:8793/mcp
 ```
 
@@ -85,7 +85,7 @@ When Mesh is unset, ask skips Solana suggestions with one clear note (no spam).
 
 ## Env example
 
-Copy root `.env.example` only — never commit `.env` or real keys.
+Copy root `.env.example` only. Never commit `.env` or real keys.
 
 | Variable | Meaning |
 | -------- | ------- |
@@ -112,9 +112,9 @@ Recording script: compare ask → cited answer / attribution → watch alert →
 
 ## Limitations
 
-- Observation only — not trade clearance, not financial advice, not execution.
+- Observation only, not trade clearance, not financial advice, not execution.
 - Hosted Mesh Docker context is still `mesh/`, so `coingecko/` is absent from that image until the build context changes.
-- Devnet transfer harness hard-refuses non-Devnet genesis and caps at 5 USDC. The gate observes the checked token (e.g. JUP), then moves **Devnet test USDC** — not that token’s mint.
+- Devnet transfer harness hard-refuses non-Devnet genesis and caps at 5 USDC. The gate observes the checked token (e.g. JUP), then moves **Devnet test USDC**, not that token’s mint.
 - LLM planner needs `FALCON_LLM_*`; otherwise heuristic/fixture.
 - Privy panel needs a real browser login; not fully testable on headless agent VMs.
 - Market data can be incomplete, delayed, or wrong.

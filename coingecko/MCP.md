@@ -1,6 +1,6 @@
 # Falcon Coingecko MCP (product surface)
 
-The product is the **`falcon_cg_*` MCP tools** plus **`falcon_cg_ask`**. Run them standalone from this repo with one command — no Mesh required for Coingecko observations.
+The product is the **`falcon_cg_*` MCP tools** plus **`falcon_cg_ask`**. Run them standalone from this repo with one command. No Mesh required for Coingecko observations.
 
 ## One command
 
@@ -104,7 +104,7 @@ Restart Claude Desktop. Call `falcon_cg_ask` with:
 
 ## Full Falcon MCP (Rust → Mesh)
 
-The hosted/all-tools Rust adapter remains `mcp-rust/` (`sh scripts/run-mcp-rust.sh` with Mesh). It also exposes `falcon_cg_*` via Mesh. For the **Coingecko Long Tail product demo**, prefer `npm run coingecko:mcp` — one process, Coingecko tools only.
+The hosted/all-tools Rust adapter remains `mcp-rust/` (`sh scripts/run-mcp-rust.sh` with Mesh). It also exposes `falcon_cg_*` via Mesh. For the **Coingecko Long Tail product demo**, prefer `npm run coingecko:mcp`: one process, Coingecko tools only.
 
 ## Tools
 

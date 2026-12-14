@@ -14,4 +14,4 @@ COINGECKO_DEMO_MODE=live npm run coingecko:demo
 COINGECKO_DEMO_MODE=fixture npm run coingecko:demo       # offline, illustrative data
 ```
 
-See **[MCP.md](./MCP.md)** for Claude Desktop / Cursor configs. With `COINGECKO_API_KEY` set, the demo defaults to live; unset falls back to fixture. Live mode uses the LLM planner/writer when `FALCON_LLM_*` is configured (otherwise heuristic / facts-only). The Devnet risk gate observes the checked token, then moves **test USDC** — not that token.
+See **[MCP.md](./MCP.md)** for Claude Desktop / Cursor configs. With `COINGECKO_API_KEY` set, the demo defaults to live; unset falls back to fixture. Live mode uses the LLM planner/writer when `FALCON_LLM_*` is configured (otherwise heuristic / facts-only). The Devnet risk gate observes the checked token, then moves **test USDC**, not that token.
