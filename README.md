@@ -4,11 +4,11 @@ A Solana market-observation agent built on the CoinGecko API: ten `falcon_cg_*` 
 
 Entry for [Superteam x CoinGecko Long Tail (AI agents)](https://superteam.fun/earn/listing/long-tail-ai-agents-with-coingecko-data/).
 
-## Demo video (83 seconds)
+## Demo (83 seconds)
 
-<video src="https://raw.githubusercontent.com/Sarthib7/falconos-long-tail/main/coingecko/demo/artifacts/demo-fixture.mp4" controls muted playsinline width="720"></video>
+![Full demo: MCP client panel, ask agent, research flows, pre-swap risk verdict, Devnet transfer review](coingecko/demo/artifacts/demo-fixture.gif)
 
-If the player does not render: [watch the demo here](https://github.com/Sarthib7/falconos-long-tail/blob/main/coingecko/demo/artifacts/demo-fixture.mp4). Recorded in fixture mode (deterministic, labelled illustrative data, not live); the same panel runs against live CoinGecko when `COINGECKO_API_KEY` is set.
+Full-quality video: [`demo-fixture.mp4`](https://raw.githubusercontent.com/Sarthib7/falconos-long-tail/main/coingecko/demo/artifacts/demo-fixture.mp4) (1.3MB, plays in browser). Recorded in fixture mode (deterministic, labelled illustrative data, not live); the same panel runs against live CoinGecko when `COINGECKO_API_KEY` is set.
 
 ![Demo UI: MCP client panel, ask agent, research flows, Devnet transfer review](coingecko/demo/artifacts/demo-desktop.png)
 
